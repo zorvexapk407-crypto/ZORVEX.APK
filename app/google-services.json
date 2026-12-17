@@ -59,6 +59,14 @@
       },
       "oauth_client": [
         {
+          "client_id": "434480922634-2je7fkb3mci9sl6cqolf3vhbghu8r39j.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.zorvex.app",
+            "certificate_hash": "ea0b11457dc068a2921a7e61e37e9a22b184ff0d"
+          }
+        },
+        {
           "client_id": "434480922634-e6vbti6q2gesbuvd9r2v4r8siso5b8nq.apps.googleusercontent.com",
           "client_type": 3
         }
