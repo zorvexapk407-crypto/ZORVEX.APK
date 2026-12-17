@@ -1,0 +1,406 @@
+{
+  "entities": {
+    "PublicUserProfile": {
+      "title": "PublicUserProfile",
+      "description": "Publicly readable (when profileVisibility is public) ZORVEX creator profile without sensitive PII.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "displayName": { "type": "string" },
+        "username": { "type": "string" },
+        "profileImageUrl": { "type": "string" },
+        "coverImageUrl": { "type": "string" },
+        "bio": { "type": "string" },
+        "countryCode": { "type": "string" },
+        "followersCount": { "type": "integer" },
+        "followingCount": { "type": "integer" },
+        "likesCount": { "type": "integer" },
+        "accountStatus": { "type": "string", "enum": ["active", "suspended", "deactivated"] },
+        "verified": { "type": "boolean" },
+        "profileVisibility": { "type": "string", "enum": ["public", "private"] },
+        "followerListVisibility": { "type": "string", "enum": ["public", "followers", "private"] },
+        "savedContentVisibility": { "type": "string", "enum": ["private", "public"] },
+        "likedContentVisibility": { "type": "string", "enum": ["private", "public"] },
+        "relationshipStatus": { "type": "string" },
+        "relationshipPartnerUid": { "type": "string" },
+        "relationshipPartnerName": { "type": "string" },
+        "relationshipPartnerUsername": { "type": "string" },
+        "relationshipPartnerAvatarUrl": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "uid", "displayName", "username", "profileImageUrl", "coverImageUrl",
+        "bio", "countryCode", "followersCount", "followingCount", "likesCount",
+        "accountStatus", "verified", "profileVisibility", "followerListVisibility",
+        "savedContentVisibility", "likedContentVisibility", "createdAt", "updatedAt"
+      ]
+    },
+    "PrivateUserAccount": {
+      "title": "PrivateUserAccount",
+      "description": "Owner-only private PII and security role metadata isolated from public profiles.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "countryCode": { "type": "string" },
+        "authProvider": { "type": "string", "enum": ["google"] },
+        "accountStatus": { "type": "string", "enum": ["active", "suspended", "deactivated"] },
+        "role": { "type": "string", "enum": ["member", "admin"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "countryCode", "authProvider", "accountStatus", "role", "createdAt", "updatedAt"]
+    },
+    "UsernameReservation": {
+      "title": "UsernameReservation",
+      "description": "Atomic username uniqueness lock mapped by normalized lowercase username.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "username": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "username", "createdAt"]
+    },
+    "OwnerProfileInteractionItem": {
+      "title": "OwnerProfileInteractionItem",
+      "description": "Owner-isolated saved or liked content reference under /users/{userId}/saved or /liked.",
+      "type": "object",
+      "properties": {
+        "postId": { "type": "string" },
+        "reactionType": { "type": "string", "enum": ["like", "fire", "haha", "wow", "love", "clap"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["postId", "createdAt"]
+    },
+    "FollowRelationship": {
+      "title": "FollowRelationship",
+      "description": "Directed follow edge between two ZORVEX creators.",
+      "type": "object",
+      "properties": {
+        "followerUid": { "type": "string" },
+        "followerDisplayName": { "type": "string" },
+        "followerUsername": { "type": "string" },
+        "targetUid": { "type": "string" },
+        "targetDisplayName": { "type": "string" },
+        "targetUsername": { "type": "string" },
+        "publicEdge": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "followerUid", "followerDisplayName", "followerUsername",
+        "targetUid", "targetDisplayName", "targetUsername", "publicEdge", "createdAt"
+      ]
+    },
+    "VideoPost": {
+      "title": "VideoPost",
+      "description": "Published ZORVEX video post metadata.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string" },
+        "creatorDisplayName": { "type": "string" },
+        "creatorUsername": { "type": "string" },
+        "title": { "type": "string" },
+        "caption": { "type": "string" },
+        "hashtags": { "type": "array" },
+        "audience": { "type": "string", "enum": ["public", "followers", "private"] },
+        "videoUri": { "type": "string" },
+        "coverImageUrl": { "type": "string" },
+        "soundTitle": { "type": "string" },
+        "durationMs": { "type": "integer" },
+        "allowComments": { "type": "boolean" },
+        "allowDuetRemix": { "type": "boolean" },
+        "aiGenerated": { "type": "boolean" },
+        "mediaType": { "type": "string", "enum": ["video", "photo"] },
+        "locationName": { "type": "string" },
+        "videoLanguage": { "type": "string" },
+        "contentDisclosure": { "type": "boolean" },
+        "autoCheckCopyright": { "type": "boolean" },
+        "allowVisualSearch": { "type": "boolean" },
+        "allowHighQualityUpload": { "type": "boolean" },
+        "postAsTemplate": { "type": "boolean" },
+        "ageRestricted": { "type": "boolean" },
+        "likeCount": { "type": "integer" },
+        "commentCount": { "type": "integer" },
+        "shareCount": { "type": "integer" },
+        "saveCount": { "type": "integer" },
+        "reactionCounts": { "type": "object" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerUid", "creatorDisplayName", "creatorUsername", "title", "caption",
+        "hashtags", "audience", "videoUri", "coverImageUrl", "soundTitle",
+        "durationMs", "allowComments", "allowDuetRemix", "aiGenerated",
+        "likeCount", "commentCount", "shareCount", "saveCount", "createdAt", "updatedAt"
+      ]
+    },
+    "PostComment": {
+      "title": "PostComment",
+      "description": "Comment, reply, voice note, or image comment attached to a ZORVEX video post.",
+      "type": "object",
+      "properties": {
+        "authorUid": { "type": "string" },
+        "authorDisplayName": { "type": "string" },
+        "authorUsername": { "type": "string" },
+        "postOwnerUid": { "type": "string" },
+        "postAudience": { "type": "string", "enum": ["public", "followers", "private"] },
+        "text": { "type": "string" },
+        "replyToCommentId": { "type": "string" },
+        "replyToUsername": { "type": "string" },
+        "voiceUri": { "type": "string" },
+        "voiceDurationMs": { "type": "integer" },
+        "imageUri": { "type": "string" },
+        "mentions": { "type": "array" },
+        "likeCount": { "type": "integer" },
+        "likedByUids": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "authorUid", "authorDisplayName", "authorUsername", "postOwnerUid",
+        "postAudience", "text", "replyToCommentId", "replyToUsername", "createdAt"
+      ]
+    },
+    "UserNotification": {
+      "title": "UserNotification",
+      "description": "Activity alert delivered to a user's personal notifications subcollection.",
+      "type": "object",
+      "properties": {
+        "recipientUid": { "type": "string" },
+        "actorUid": { "type": "string" },
+        "actorDisplayName": { "type": "string" },
+        "actorUsername": { "type": "string" },
+        "type": { "type": "string", "enum": ["like", "comment", "follow", "message", "mention", "system"] },
+        "title": { "type": "string" },
+        "body": { "type": "string" },
+        "targetPostId": { "type": "string" },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "recipientUid", "actorUid", "actorDisplayName", "actorUsername",
+        "type", "title", "body", "targetPostId", "read", "createdAt"
+      ]
+    },
+    "ConversationThread": {
+      "title": "ConversationThread",
+      "description": "Direct or group messaging thread scoped strictly to its participant UIDs.",
+      "type": "object",
+      "properties": {
+        "participantUids": { "type": "array" },
+        "participantNames": { "type": "array" },
+        "participantUsernames": { "type": "array" },
+        "isGroup": { "type": "boolean" },
+        "groupName": { "type": "string" },
+        "adminUid": { "type": "string" },
+        "lastMessage": { "type": "string" },
+        "lastSenderUid": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "participantUids", "participantNames", "participantUsernames",
+        "lastMessage", "lastSenderUid", "createdAt", "updatedAt"
+      ]
+    },
+    "DirectMessage": {
+      "title": "DirectMessage",
+      "description": "Individual direct, group, voice, gallery media, document, or call log message.",
+      "type": "object",
+      "properties": {
+        "senderUid": { "type": "string" },
+        "senderDisplayName": { "type": "string" },
+        "senderUsername": { "type": "string" },
+        "participantUids": { "type": "array" },
+        "text": { "type": "string" },
+        "messageType": { "type": "string", "enum": ["text", "voice", "image", "document", "call"] },
+        "attachmentUri": { "type": "string" },
+        "attachmentName": { "type": "string" },
+        "voiceDurationMs": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "senderUid", "senderDisplayName", "senderUsername",
+        "participantUids", "text", "createdAt"
+      ]
+    },
+    "VerificationRequest": {
+      "title": "VerificationRequest",
+      "description": "Creator verification badge request reviewed by ZORVEX owner admin.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "username": { "type": "string" },
+        "displayName": { "type": "string" },
+        "reason": { "type": "string" },
+        "category": { "type": "string" },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected"] },
+        "reviewedBy": { "type": "string" },
+        "reviewNote": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "uid", "username", "displayName", "reason", "category",
+        "status", "reviewedBy", "reviewNote", "createdAt", "updatedAt"
+      ]
+    },
+    "AccountAppeal": {
+      "title": "AccountAppeal",
+      "description": "Suspended account recovery appeal reviewed by ZORVEX owner admin.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "username": { "type": "string" },
+        "email": { "type": "string" },
+        "reason": { "type": "string" },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected"] },
+        "reviewedBy": { "type": "string" },
+        "decisionNote": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "uid", "username", "email", "reason", "status",
+        "reviewedBy", "decisionNote", "createdAt", "updatedAt"
+      ]
+    },
+    "ModerationReport": {
+      "title": "ModerationReport",
+      "description": "User-submitted post or account violation report reviewed by owner admin.",
+      "type": "object",
+      "properties": {
+        "reporterUid": { "type": "string" },
+        "reporterUsername": { "type": "string" },
+        "targetType": { "type": "string", "enum": ["post", "user"] },
+        "targetPostId": { "type": "string" },
+        "targetUserUid": { "type": "string" },
+        "targetUsername": { "type": "string" },
+        "reason": { "type": "string" },
+        "details": { "type": "string" },
+        "status": { "type": "string", "enum": ["pending", "resolved", "dismissed"] },
+        "reviewedBy": { "type": "string" },
+        "resolutionNote": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "reporterUid", "reporterUsername", "targetType", "targetPostId",
+        "targetUserUid", "targetUsername", "reason", "details",
+        "status", "reviewedBy", "resolutionNote", "createdAt", "updatedAt"
+      ]
+    },
+    "AdminBroadcast": {
+      "title": "AdminBroadcast",
+      "description": "Owner-dispatched app notification, access key drop, or user task.",
+      "type": "object",
+      "properties": {
+        "type": { "type": "string", "enum": ["announcement", "key_drop", "user_task"] },
+        "title": { "type": "string" },
+        "message": { "type": "string" },
+        "accessKey": { "type": "string" },
+        "taskActionLabel": { "type": "string" },
+        "rewardPoints": { "type": "integer" },
+        "targetUsername": { "type": "string" },
+        "createdByEmail": { "type": "string" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "type", "title", "message", "accessKey", "taskActionLabel",
+        "rewardPoints", "targetUsername", "createdByEmail", "active", "createdAt", "updatedAt"
+      ]
+    },
+    "AdminAdCampaign": {
+      "title": "AdminAdCampaign",
+      "description": "Owner-managed multi-format ad campaign capped strictly at 120 seconds (2 minutes).",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "headline": { "type": "string" },
+        "adFormat": { "type": "string", "enum": ["video_reel", "interstitial", "banner", "rewarded", "sponsored_card"] },
+        "mediaUrl": { "type": "string" },
+        "ctaLabel": { "type": "string" },
+        "ctaUrl": { "type": "string" },
+        "durationSeconds": { "type": "integer", "minimum": 5, "maximum": 120 },
+        "active": { "type": "boolean" },
+        "impressions": { "type": "integer" },
+        "createdByEmail": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "title", "headline", "adFormat", "mediaUrl", "ctaLabel", "ctaUrl",
+        "durationSeconds", "active", "impressions", "createdByEmail", "createdAt", "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/PublicUserProfile" },
+      "description": "ZORVEX creator profile keyed by Firebase Auth UID with backend visibility enforcement."
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/PrivateUserAccount" },
+      "description": "Owner-only private account document (docId = account) isolating email and role."
+    },
+    "/users/{userId}/saved/{itemId}": {
+      "schema": { "$ref": "#/entities/OwnerProfileInteractionItem" },
+      "description": "Owner-only saved content references."
+    },
+    "/users/{userId}/liked/{itemId}": {
+      "schema": { "$ref": "#/entities/OwnerProfileInteractionItem" },
+      "description": "Owner-only liked content references with reaction type."
+    },
+    "/users/{userId}/notifications/{notifId}": {
+      "schema": { "$ref": "#/entities/UserNotification" },
+      "description": "Owner-isolated activity notifications."
+    },
+    "/usernames/{username}": {
+      "schema": { "$ref": "#/entities/UsernameReservation" },
+      "description": "Unique username reservation index enforcing conflict-free handles."
+    },
+    "/follows/{followId}": {
+      "schema": { "$ref": "#/entities/FollowRelationship" },
+      "description": "Directed creator follow edges keyed by followerUid_targetUid."
+    },
+    "/posts/{postId}": {
+      "schema": { "$ref": "#/entities/VideoPost" },
+      "description": "Published ZORVEX video posts."
+    },
+    "/posts/{postId}/comments/{commentId}": {
+      "schema": { "$ref": "#/entities/PostComment" },
+      "description": "Comments, voice notes, images, and replies on a ZORVEX video post."
+    },
+    "/conversations/{convId}": {
+      "schema": { "$ref": "#/entities/ConversationThread" },
+      "description": "Direct and group message thread header scoped to participants."
+    },
+    "/conversations/{convId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/DirectMessage" },
+      "description": "Messages belonging to a conversation."
+    },
+    "/verification_requests/{requestId}": {
+      "schema": { "$ref": "#/entities/VerificationRequest" },
+      "description": "Creator verification requests reviewed by owner admin."
+    },
+    "/appeals/{appealId}": {
+      "schema": { "$ref": "#/entities/AccountAppeal" },
+      "description": "Account recovery appeals reviewed by owner admin."
+    },
+    "/moderation_reports/{reportId}": {
+      "schema": { "$ref": "#/entities/ModerationReport" },
+      "description": "User moderation reports for posts and accounts reviewed by owner admin."
+    },
+    "/admin_broadcasts/{broadcastId}": {
+      "schema": { "$ref": "#/entities/AdminBroadcast" },
+      "description": "Owner-dispatched app notifications, keys, and user tasks."
+    },
+    "/admin_ads/{adId}": {
+      "schema": { "$ref": "#/entities/AdminAdCampaign" },
+      "description": "Owner-managed multi-format ad campaigns capped at 120 seconds."
+    }
+  }
+}

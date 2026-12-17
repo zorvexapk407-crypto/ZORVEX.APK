@@ -1,0 +1,399 @@
+<resources>
+    <string name="app_name">ZORVEX</string>
+    <string name="zorvex_wordmark">ZORVEX</string>
+    <string name="zorvex_tagline">BEYOND SOCIAL. BEYOND ORDINARY.</string>
+    <string name="zorvex_emblem_cd">ZORVEX chrome emblem</string>
+    <string name="welcome_stage_label">ZORVEX • MOBILE</string>
+    <string name="welcome_status_initializing">WELCOME TO ZORVEX</string>
+    <string name="welcome_status_verifying_nav">LOADING YOUR FEED</string>
+    <string name="welcome_status_verifying_gateways">PREPARING STUDIO &amp; INBOX</string>
+    <string name="welcome_status_ready">READY TO EXPLORE</string>
+    <string name="welcome_status_detail_initializing">Opening ZORVEX on your phone…</string>
+    <string name="welcome_status_detail_nav">Setting up For You reels, Following feed, and creator profiles…</string>
+    <string name="welcome_status_detail_gateways">Readying 8K camera studio, filters, and themed inbox…</string>
+    <string name="welcome_status_detail_ready">Everything is ready for you.</string>
+    <string name="welcome_enter_action">Get Started</string>
+
+    <!-- Auth -->
+    <string name="auth_title_login">Continue with Gmail</string>
+    <string name="auth_title_register">Create ZORVEX Account</string>
+    <string name="auth_title_complete_profile">Complete Creator Profile</string>
+    <string name="auth_subtitle_login">Fast, verified ZORVEX access powered exclusively by your Google Gmail account.</string>
+    <string name="auth_subtitle_register">Reserve your unique @username and initialize your ZORVEX identity.</string>
+    <string name="auth_subtitle_complete_profile">Your Gmail account is verified. Claim a unique @username to enter.</string>
+    <string name="auth_tab_login">Login</string>
+    <string name="auth_tab_register">Register</string>
+    <string name="auth_google_sign_in">Continue with Gmail</string>
+    <string name="auth_google_register">Continue with Gmail</string>
+    <string name="auth_gmail_badge">GMAIL VERIFIED ACCESS</string>
+    <string name="auth_gmail_security_note">Encrypted Google Credential Manager &amp; App Check</string>
+    <string name="auth_email_label">Email address</string>
+    <string name="auth_password_label">Password</string>
+    <string name="auth_display_name_label">Display name</string>
+    <string name="auth_username_label">Username (without @)</string>
+    <string name="auth_bio_label">Bio (optional)</string>
+    <string name="auth_country_label">Country code (e.g. US, optional)</string>
+    <string name="auth_submit_email_login">Validate &amp; Sign In with Email</string>
+    <string name="auth_submit_email_register">Validate &amp; Register with Email</string>
+    <string name="auth_create_profile_action">Claim Username &amp; Enter ZORVEX</string>
+    <string name="auth_check_username_action">Check</string>
+    <string name="auth_sign_out_action">Sign Out</string>
+    <string name="auth_show_password_cd">Show password</string>
+    <string name="auth_hide_password_cd">Hide password</string>
+
+    <!-- Shared Components -->
+    <string name="cd_search_icon">Search</string>
+    <string name="cd_clear_search">Clear search</string>
+    <string name="cd_user_avatar">Avatar for %1$s</string>
+    <string name="cd_navigate_back">Navigate back</string>
+    <string name="action_retry">Retry</string>
+    <string name="demo_preview_badge">FEATURED STREAM</string>
+    <string name="demo_preview_disclaimer">Live Firestore social feed combined with curated ZORVEX showcase reels.</string>
+
+    <!-- Bottom Navigation -->
+    <string name="nav_home">Home</string>
+    <string name="nav_discover">Discover</string>
+    <string name="nav_upload">Upload</string>
+    <string name="nav_inbox">Inbox</string>
+    <string name="nav_profile">Profile</string>
+
+    <!-- Home Feed -->
+    <string name="home_tab_for_you">For You</string>
+    <string name="home_tab_following">Following</string>
+    <string name="home_tab_followers">Followers</string>
+    <string name="home_trending_action">Trending</string>
+    <string name="home_follow_action">Follow</string>
+    <string name="home_following_action">Following</string>
+    <string name="home_own_post_badge">You</string>
+    <string name="home_creator_followers_count">%1$s followers</string>
+    <string name="home_player_ready_badge">VIDEO STAGE READY</string>
+    <string name="home_player_stage_subtitle">Hardware video decoder hooks prepared for media pipeline</string>
+    <string name="home_action_like">Like</string>
+    <string name="home_action_comment">Comment</string>
+    <string name="home_action_share">Share</string>
+    <string name="home_action_repost">Repost</string>
+    <string name="home_action_save">Save</string>
+    <string name="home_following_empty_title">Your Following Stream</string>
+    <string name="home_following_empty_subtitle">Follow creators in For You or Discover to curate your personal stream.</string>
+    <string name="home_followers_empty_title">Your Followers Stream</string>
+    <string name="home_followers_empty_subtitle">Reels and posts shared by creators who follow you appear here.</string>
+    <string name="home_browse_for_you_cta">Browse For You</string>
+    <string name="home_discover_creators_cta">Discover Creators</string>
+    <string name="home_comments_sheet_title">Comments</string>
+    <string name="home_comments_sheet_subtitle">Share a note or reply directly inside this thread.</string>
+    <string name="home_comments_empty">No comments yet. Start the conversation below.</string>
+    <string name="home_comments_input_hint">Write a comment…</string>
+    <string name="home_comments_send">Post</string>
+    <string name="home_comments_disabled">The creator has disabled comments on this video.</string>
+    <string name="home_comments_close">Close</string>
+    <string name="home_share_preview_notice">Opening Android share sheet…</string>
+
+    <!-- Discover -->
+    <string name="discover_title">Discover</string>
+    <string name="discover_search_placeholder">Search creators, @username, #hashtags, or topics</string>
+    <string name="discover_categories_heading">Categories</string>
+    <string name="discover_category_all">All</string>
+    <string name="discover_trending_hashtags_heading">Trending Hashtags</string>
+    <string name="discover_popular_topics_heading">Popular Topics</string>
+    <string name="discover_suggested_creators_heading">Creators on ZORVEX</string>
+    <string name="discover_search_results_heading">Search Matches</string>
+    <string name="discover_search_empty_title">No matching results</string>
+    <string name="discover_search_empty_subtitle">Try another @username, creator name, #hashtag, or category.</string>
+    <string name="discover_demo_catalog_note">Live Firestore public creators, published posts, and curated ZORVEX discovery.</string>
+
+    <!-- Upload & Studio -->
+    <string name="upload_title">Create &amp; Upload</string>
+    <string name="upload_subtitle">Capture clips, import via Photo Picker, edit timelines, or resume drafts.</string>
+    <string name="upload_stage_badge">STUDIO ACTIVE</string>
+    <string name="upload_camera_title">Camera Studio</string>
+    <string name="upload_camera_desc">CameraX video capture with lens switching, supported qualities, and flash controls.</string>
+    <string name="upload_gallery_title">Gallery Import</string>
+    <string name="upload_gallery_desc">Select clips from your device via zero-permission Android Photo Picker.</string>
+    <string name="upload_editor_title">Timeline Editor</string>
+    <string name="upload_editor_desc">Trim, crop, rotate, speed, 44 filters, text/stickers, audio mix, and Media3 export.</string>
+    <string name="upload_open_action">Open Studio</string>
+    <string name="upload_pending_stage_notice">Selected %1$s (%2$s). Select or record a video clip to open the editor.</string>
+
+    <!-- Inbox -->
+    <string name="inbox_title">Inbox</string>
+    <string name="inbox_tab_messages">Messages</string>
+    <string name="inbox_tab_notifications">Notifications</string>
+    <string name="inbox_search_placeholder">Search conversations or activity</string>
+    <string name="inbox_preview_banner">Firestore conversations, direct messaging, and real-time creator activity.</string>
+    <string name="inbox_empty_title">No matching conversations</string>
+    <string name="inbox_empty_subtitle">Search a creator in Discover or start a message from a creator profile.</string>
+    <string name="inbox_notifications_empty_title">All Caught Up</string>
+    <string name="inbox_notifications_empty_subtitle">Likes, comments, new followers, and mentions appear here automatically.</string>
+    <string name="inbox_mark_all_read">Mark all read</string>
+    <string name="inbox_message_input_hint">Write a message…</string>
+    <string name="inbox_message_send">Send</string>
+
+    <!-- Profile & Profile Editor -->
+    <string name="profile_followers_label">Followers</string>
+    <string name="profile_following_label">Following</string>
+    <string name="profile_likes_label">Likes</string>
+    <string name="profile_edit_action">Edit Profile</string>
+    <string name="profile_save_action">Save Changes</string>
+    <string name="profile_cancel_action">Cancel</string>
+    <string name="profile_settings_cd">Open Settings</string>
+    <string name="profile_cover_cd">Cover photo for %1$s</string>
+    <string name="profile_tab_videos">Videos</string>
+    <string name="profile_tab_saved">Saved</string>
+    <string name="profile_tab_liked">Liked</string>
+    <string name="profile_videos_empty_title">No Published Videos Yet</string>
+    <string name="profile_videos_empty_subtitle">Publish a clip from ZORVEX Studio to showcase it in your Videos grid.</string>
+    <string name="profile_saved_empty_title">No Saved Clips</string>
+    <string name="profile_saved_empty_subtitle">Bookmarks saved to your ZORVEX collection will appear in this grid.</string>
+    <string name="profile_saved_preview_note">%1$d saved clip(s) synced across your ZORVEX collection.</string>
+    <string name="profile_liked_empty_title">No Liked Clips</string>
+    <string name="profile_liked_empty_subtitle">Videos you like across ZORVEX appear here according to your privacy rules.</string>
+    <string name="profile_liked_preview_note">%1$d liked clip(s) synced to your ZORVEX collection.</string>
+    <string name="profile_account_badge">AUTHENTICATED CREATOR</string>
+    <string name="profile_preview_badge">LIVE PREVIEW</string>
+    <string name="profile_verified_cd">Verified ZORVEX creator</string>
+    <string name="profile_verified_badge_label">ZORVEX VERIFIED</string>
+    <string name="profile_unverified_badge_label">STANDARD IDENTITY</string>
+    <string name="profile_verification_disclaimer">Verification is assigned only by ZORVEX review. Country selection customizes regional accent styling and never grants verification.</string>
+    <string name="profile_member_since">Member since %1$s</string>
+    <string name="profile_country_not_set">Global</string>
+    <string name="profile_level_badge">LEVEL %1$d • %2$s</string>
+    <string name="profile_level_next_target">Next: Level %1$d (%2$d followers &amp; %3$d likes)</string>
+    <string name="profile_level_max_reached">Maximum Creator Level reached</string>
+    <string name="profile_level_readonly_note">Computed strictly from backend follower &amp; like totals</string>
+    <string name="profile_privacy_heading">Privacy &amp; Visibility</string>
+    <string name="profile_visibility_label">Profile Visibility</string>
+    <string name="profile_follower_list_visibility_label">Follower List</string>
+    <string name="profile_saved_visibility_label">Saved Collection</string>
+    <string name="profile_liked_visibility_label">Liked Collection</string>
+    <string name="profile_privacy_public">Public</string>
+    <string name="profile_privacy_followers">Followers</string>
+    <string name="profile_privacy_private">Private</string>
+    <string name="profile_collection_private_badge">PRIVATE TO YOU</string>
+    <string name="profile_collection_restricted_title">Collection Restricted</string>
+    <string name="profile_collection_restricted_desc">Only the profile owner can access private saved or liked collections.</string>
+    <string name="profile_editor_title">Edit Identity</string>
+    <string name="profile_editor_subtitle">Customize your holographic profile card, unique @username, region accent, and privacy rules.</string>
+    <string name="profile_editor_live_preview">Holographic Card Live Preview</string>
+    <string name="profile_avatar_url_label">Profile Picture (https:// or picked photo)</string>
+    <string name="profile_cover_photo_label">Cover Photo (https:// or picked photo)</string>
+    <string name="profile_pick_avatar_action">Pick Avatar</string>
+    <string name="profile_pick_cover_action">Pick Cover</string>
+    <string name="profile_country_label">Country / Region Accent</string>
+    <string name="profile_country_custom_label">Custom ISO Country Code (e.g. US)</string>
+    <string name="profile_country_clear">Clear</string>
+    <string name="profile_username_available">Handle @%1$s is available</string>
+    <string name="profile_username_current">Keeping current @%1$s</string>
+    <string name="profile_storage_not_configured_title">Local Photo Picker Active • CDN Standby</string>
+    <string name="profile_storage_not_configured_desc">Pick photos locally with Photo Picker or paste https:// URLs. Remote CDN binary sync activates in Part 8.</string>
+    <string name="profile_editor_readonly_stats_note">Followers, following, likes, level, and verified status are protected by Firestore rules and cannot be edited manually.</string>
+    <string name="profile_save_success">Profile identity &amp; privacy settings saved to Firestore.</string>
+    <string name="profile_loading_message">Loading creator profile…</string>
+    <string name="profile_empty_title">Profile Not Found</string>
+    <string name="profile_empty_subtitle">Complete registration or sign in again to restore your creator identity.</string>
+    <string name="profile_message_creator_action">Message</string>
+    <string name="profile_followers_list_restricted">Follower list is restricted by the creator\'s privacy settings.</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_subtitle">Organized controls for your ZORVEX identity, security, appearance, and session.</string>
+    <string name="settings_section_account">Profile &amp; Verification</string>
+    <string name="settings_section_security">Privacy &amp; Security</string>
+    <string name="settings_section_preferences">Appearance &amp; Experience</string>
+    <string name="settings_section_support">Support &amp; Information</string>
+    <string name="settings_profile_edit_pill">Edit Profile</string>
+    <string name="settings_item_account">Account</string>
+    <string name="settings_item_account_desc">Signed in as @%1$s (%2$s)</string>
+    <string name="settings_item_privacy">Privacy &amp; Visibility</string>
+    <string name="settings_item_privacy_desc">Manage profile, followers, saved, and liked visibility rules</string>
+    <string name="settings_item_security">Security &amp; Session</string>
+    <string name="settings_item_security_desc">Google Credential Manager, App Check, and zero-trust Firestore rules</string>
+    <string name="settings_item_notifications">Notifications</string>
+    <string name="settings_item_notifications_desc">Active: %1$s</string>
+    <string name="settings_item_appearance">Appearance</string>
+    <string name="settings_item_appearance_desc">Active theme: %1$s</string>
+    <string name="settings_theme_dark">Dark Obsidian</string>
+    <string name="settings_theme_light">Light Quartz</string>
+    <string name="settings_theme_system">System</string>
+    <string name="settings_item_language">Language</string>
+    <string name="settings_item_language_desc">Display language: %1$s</string>
+    <string name="settings_item_help">Help and Support</string>
+    <string name="settings_item_help_desc">Creator Studio guide, privacy model, and diagnostics</string>
+    <string name="settings_item_about">About ZORVEX</string>
+    <string name="settings_item_about_desc">ZORVEX • BEYOND SOCIAL. BEYOND ORDINARY.</string>
+    <string name="settings_unimplemented_notice">%1$s configuration updated.</string>
+    <string name="settings_logout_action">Logout</string>
+
+    <!-- Legacy / Retained Auth & Stage Labels -->
+    <string name="home_authenticated_badge">AUTHENTICATED SESSION</string>
+    <string name="home_edit_profile_action">Edit Profile</string>
+    <string name="home_save_profile_action">Save Changes</string>
+    <string name="home_cancel_edit_action">Cancel</string>
+    <string name="stub_route_badge">MODULE RESERVED</string>
+    <string name="stub_back_action">Return</string>
+    <string name="stub_auth_title">Authentication</string>
+    <string name="stub_auth_desc">Reserved for future identity, session, and credential flows.</string>
+    <string name="stub_home_title">Home Feed</string>
+    <string name="stub_home_desc">Reserved for the real-time ZORVEX stream and media showcase in Part 3.</string>
+    <string name="stub_upload_title">Create &amp; Upload</string>
+    <string name="stub_upload_desc">Reserved for future media capture, processing, and publishing.</string>
+    <string name="stub_inbox_title">Inbox</string>
+    <string name="stub_inbox_desc">Reserved for direct messaging and real-time activity notifications.</string>
+    <string name="stub_profile_title">Profile</string>
+    <string name="stub_profile_desc">Reserved for creator identity, portfolio, and social graph.</string>
+    <string name="stub_settings_title">Settings</string>
+    <string name="stub_settings_desc">Reserved for privacy controls, appearance, and account preferences.</string>
+
+    <!-- Part 6 Camera Studio, Gallery, Video Editor, Drafts & Publishing -->
+    <string name="studio_camera_title">ZORVEX Camera Studio</string>
+    <string name="studio_camera_perm_title">Camera &amp; Microphone Access</string>
+    <string name="studio_camera_perm_desc">ZORVEX needs Camera and Microphone permissions only while you record clips inside Camera Studio. No storage permissions are requested.</string>
+    <string name="studio_camera_perm_grant">Allow Camera &amp; Mic</string>
+    <string name="studio_camera_perm_denied">Camera or microphone permission was denied. You can still import videos via the zero-permission Gallery Picker.</string>
+    <string name="studio_camera_unavailable">Camera hardware or CameraX provider is unavailable on this device. Open Gallery Import instead.</string>
+    <string name="studio_camera_record_start">Record</string>
+    <string name="studio_camera_record_stop">Stop</string>
+    <string name="studio_camera_flip_cd">Switch front or rear camera</string>
+    <string name="studio_camera_flash_cd">Toggle flash mode</string>
+    <string name="studio_camera_preview_action">Next</string>
+    <string name="studio_camera_retake_action">Retake</string>
+    <string name="studio_gallery_title">Gallery Import</string>
+    <string name="studio_gallery_subtitle">Select a video or photo using Android Photo Picker without granting broad media permissions.</string>
+    <string name="studio_gallery_pick_action">Choose Video from Device</string>
+    <string name="studio_gallery_empty_title">No Video Selected</string>
+    <string name="studio_gallery_empty_subtitle">Tap above to open Android Photo Picker. Selecting a supported video or photo automatically opens Next step.</string>
+    <string name="studio_gallery_continue_editor">Next</string>
+    <string name="studio_editor_title">ZORVEX Studio</string>
+    <string name="studio_editor_next">Next</string>
+    <string name="studio_editor_export">Export</string>
+    <string name="studio_editor_export_cancel">Cancel Export</string>
+    <string name="studio_editor_export_retry">Retry Export</string>
+    <string name="studio_editor_tab_trim">Trim</string>
+    <string name="studio_editor_tab_transform">Transform</string>
+    <string name="studio_editor_tab_filters">Filters</string>
+    <string name="studio_editor_tab_effects">FX</string>
+    <string name="studio_editor_tab_overlays">Text/FX</string>
+    <string name="studio_editor_tab_audio">Audio</string>
+    <string name="studio_editor_save_draft">Draft</string>
+    <string name="studio_publish_title">Publish Content</string>
+    <string name="studio_publish_action">Publish</string>
+    <string name="studio_publish_caption_label">Add description...</string>
+    <string name="studio_publish_title_label">Title (optional, max 5 words)</string>
+    <string name="studio_publish_hashtags_label">Hashtags (comma or space separated, max 6)</string>
+    <string name="studio_publish_ai_label">AI-Generated Content Disclosure</string>
+    <string name="studio_publish_ai_desc">Enable manually if this post contains synthetic or AI-generated visuals or audio.</string>
+    <string name="studio_publish_ai_badge">AI-GENERATED CONTENT</string>
+    <string name="studio_drafts_heading">Saved Local Drafts</string>
+    <string name="studio_drafts_empty">No saved drafts yet. Clips saved from the editor or publishing screen appear here.</string>
+    <string name="studio_draft_missing_media">Original media file missing or inaccessible</string>
+    <string name="studio_draft_delete_title">Delete Draft?</string>
+    <string name="studio_draft_delete_desc">This removes the local draft and metadata from ZORVEX. Your original gallery file is never deleted.</string>
+    <string name="studio_draft_delete_confirm">Delete</string>
+
+    <!-- Verified Reveal & 10-Level Creator Badges -->
+    <string name="verified_reveal_title">ZORVEX Verified Unlocked</string>
+    <string name="verified_reveal_subtitle">Congratulations @%1$s — your metallic ZORVEX verification crest is now live across your profile, reels, and inbox.</string>
+    <string name="verified_reveal_cta">Continue to ZORVEX</string>
+
+    <!-- 8K Camera & 5-Word Title Publish -->
+    <string name="camera_res_8k">8K UHD</string>
+    <string name="studio_publish_title_words_counter">%1$d / 5 words</string>
+    <string name="studio_editor_voiceover_heading">Voiceover Recording</string>
+    <string name="studio_editor_voiceover_record">Record Voiceover</string>
+    <string name="studio_editor_voiceover_stop">Stop Voiceover</string>
+    <string name="studio_editor_voiceover_clear">Remove Voiceover</string>
+
+    <!-- Rich Comments & Reactions -->
+    <string name="home_voice_comment_start">Voice</string>
+    <string name="home_voice_comment_stop">Stop</string>
+    <string name="home_gallery_comment_cd">Attach image from gallery</string>
+    <string name="home_comment_mentions_hint">Quick mention:</string>
+
+    <!-- Inbox Groups, Calls, Rich Attachments & Wallpapers -->
+    <string name="inbox_create_group">New Group</string>
+    <string name="inbox_create_group_title">Create Group Chat</string>
+    <string name="inbox_group_name_label">Group name</string>
+    <string name="inbox_group_create_action">Create Group</string>
+    <string name="inbox_wallpaper_title">Chat Wallpaper</string>
+    <string name="inbox_wallpaper_pick_gallery">Select from Gallery</string>
+    <string name="inbox_wallpaper_reset">Default Obsidian</string>
+    <string name="inbox_call_audio_cd">Start audio call</string>
+    <string name="inbox_call_video_cd">Start video call</string>
+    <string name="inbox_call_end">End Call</string>
+    <string name="inbox_call_mute">Mute</string>
+    <string name="inbox_call_speaker">Speaker</string>
+    <string name="inbox_attach_gallery_cd">Attach photo or video</string>
+    <string name="inbox_attach_doc_cd">Attach file or document</string>
+    <string name="inbox_record_voice_cd">Record voice message</string>
+
+    <!-- TikTok-Style Settings, Appeals & Owner Admin -->
+    <string name="settings_request_verification">Request Verified Badge</string>
+    <string name="settings_request_verification_desc">Submit your creator profile for ZORVEX verification review</string>
+    <string name="settings_clear_cache">Clear Local Cache</string>
+    <string name="settings_clear_cache_desc">Free temporary thumbnails and preview cache</string>
+    <string name="settings_admin_dashboard">ZORVEX Admin Console</string>
+    <string name="settings_admin_dashboard_desc">Owner-only verification approvals, appeals &amp; moderation</string>
+    <string name="admin_dashboard_title">Admin Console</string>
+    <string name="appeal_suspended_title">Account Suspended</string>
+    <string name="appeal_suspended_desc">Your account access is currently suspended. Submit an appeal below for ZORVEX review.</string>
+    <string name="appeal_submit_action">Submit Account Appeal</string>
+
+    <!-- TikTok-Style Camera, Gallery, Editor, Publish & Location -->
+    <string name="camera_add_sound">Add sound</string>
+    <string name="camera_timer_label">Timer</string>
+    <string name="camera_filters_label">Filters</string>
+    <string name="camera_drafts_label">Drafts</string>
+    <string name="camera_tab_camera">CAMERA</string>
+    <string name="camera_tab_create">CREATE</string>
+    <string name="camera_mode_10m">10m</string>
+    <string name="camera_mode_60s">60s</string>
+    <string name="camera_mode_15s">15s</string>
+    <string name="camera_mode_photo">PHOTO</string>
+    <string name="camera_mode_text">TEXT</string>
+    <string name="camera_text_story_title">Create Text Story</string>
+    <string name="camera_text_story_hint">Write a quote, mood, or announcement…</string>
+    <string name="camera_text_story_create">Create Card &amp; Edit</string>
+    <string name="studio_gallery_pick_media">Choose Video or Photo</string>
+    <string name="publish_edit_cover">Edit cover</string>
+    <string name="publish_hashtags_chip"># Hashtags</string>
+    <string name="publish_mention_chip">\@ Mention</string>
+    <string name="publish_location_label">Location</string>
+    <string name="publish_visibility_everyone">Everyone can view this post</string>
+    <string name="publish_link_label">Sound &amp; Link</string>
+    <string name="publish_more_label">More</string>
+    <string name="publish_more_sheet_title">More options</string>
+    <string name="publish_video_language_label">Post language</string>
+    <string name="publish_content_disclosure_label">Content disclosure &amp; ads</string>
+    <string name="publish_copyright_check_label">Auto-check sound copyright</string>
+    <string name="publish_visual_search_label">Allow visual search</string>
+    <string name="publish_hq_upload_label">Allow high-quality uploads</string>
+    <string name="publish_template_label">Post as template</string>
+    <string name="publish_age_control_label">18+ audience restriction</string>
+    <string name="publish_drafts_button">Drafts</string>
+
+    <!-- Reporting & Extended Admin -->
+    <string name="report_content_action">Report</string>
+    <string name="report_dialog_title">Report to ZORVEX Moderation</string>
+    <string name="report_submit_action">Submit Report</string>
+    <string name="report_submitted_notice">Report submitted to ZORVEX moderation.</string>
+    <string name="admin_tab_reports">Reports</string>
+    <string name="admin_tab_videos">Videos</string>
+
+    <!-- All Countries Search & Relationship Status -->
+    <string name="profile_country_picker_action">Browse All Countries</string>
+    <string name="profile_country_search_hint">Search country or ISO code…</string>
+    <string name="profile_relationship_heading">Relationship Status</string>
+    <string name="profile_relationship_partner_hint">Select a ZORVEX user or enter @username</string>
+
+    <!-- Professional Inbox Settings & Admin Notices / Ads -->
+    <string name="inbox_pro_settings_title">Professional Inbox Settings</string>
+    <string name="inbox_pro_settings_cd">Open Professional Inbox settings</string>
+    <string name="inbox_pro_themes_label">Inbox Color Themes</string>
+    <string name="inbox_pro_bubbles_label">Message Bubble Style</string>
+    <string name="inbox_pro_read_receipts">Read Receipts</string>
+    <string name="inbox_pro_active_status">Show Active Status</string>
+    <string name="inbox_pro_sound_effects">Message Sounds &amp; Haptics</string>
+    <string name="admin_tab_alerts_tasks">Alerts &amp; Tasks</string>
+    <string name="admin_tab_ads">Ads Runner</string>
+    <string name="settings_admin_alerts_ads">Admin Notices, Keys &amp; Ads</string>
+    <string name="settings_admin_alerts_ads_desc">Send user notices, access keys, tasks &amp; run 2-min max ads</string>
+</resources>

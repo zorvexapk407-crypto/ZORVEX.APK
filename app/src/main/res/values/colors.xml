@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="zorvex_obsidian">#FF090810</color>
+    <color name="zorvex_surface">#FF12111D</color>
+    <color name="zorvex_cyan">#FF2CE6FF</color>
+    <color name="zorvex_violet">#FF9D6BFF</color>
+    <color name="zorvex_crimson">#FFFF3B6B</color>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+</resources>

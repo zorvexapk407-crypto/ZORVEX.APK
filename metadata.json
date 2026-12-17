@@ -1,0 +1,6 @@
+{
+  "name": "ZORVEX",
+  "description": "BEYOND SOCIAL. BEYOND ORDINARY. A futuristic digital-classic social media platform.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
