@@ -68,6 +68,7 @@ object CredentialManagerHelper {
       val cred = credentialManager.getCredential(activity, request).credential
       if (cred is CustomCredential && cred.type == TYPE_GOOGLE_ID_TOKEN_CREDENTIAL) {
         val token = GoogleIdTokenCredential.createFrom(cred.data).idToken
+activity.runOnUiThread { android.widget.Toast.makeText(activity, "TOKEN OK", android.widget.Toast.LENGTH_LONG).show() }
         GoogleCredentialOutcome.TokenReceived(token)
       } else {
         GoogleCredentialOutcome.NoSavedCredential
@@ -110,15 +111,18 @@ object CredentialManagerHelper {
       val cred = credentialManager.getCredential(activity, request).credential
       if (cred is CustomCredential && cred.type == TYPE_GOOGLE_ID_TOKEN_CREDENTIAL) {
         val token = GoogleIdTokenCredential.createFrom(cred.data).idToken
+activity.runOnUiThread { android.widget.Toast.makeText(activity, "TOKEN OK", android.widget.Toast.LENGTH_LONG).show() }
         GoogleCredentialOutcome.TokenReceived(token)
       } else {
         GoogleCredentialOutcome.Failed("Unexpected credential type returned.")
       }
     } catch (e: GetCredentialCancellationException) {
       Log.w(AUTH_TAG, "Google Sign-In cancelled or dismissed: ${e.message}", e)
+activity.runOnUiThread { android.widget.Toast.makeText(activity, "CANCEL: " + e.message, android.widget.Toast.LENGTH_LONG).show() }
       GoogleCredentialOutcome.Cancelled
     } catch (e: NoCredentialException) {
       Log.w(AUTH_TAG, "No Google credential available on device: ${e.message}", e)
+activity.runOnUiThread { android.widget.Toast.makeText(activity, "NOCRED: " + e.message, android.widget.Toast.LENGTH_LONG).show() }
       GoogleCredentialOutcome.Failed(
         "No Google account found on this device. Add or sign in to a Google account in Settings and try again."
       )
@@ -126,6 +130,7 @@ object CredentialManagerHelper {
       throw e
     } catch (e: Exception) {
       Log.e(AUTH_TAG, "Google Sign-In failed", e)
+activity.runOnUiThread { android.widget.Toast.makeText(activity, "ERROR: " + e.message, android.widget.Toast.LENGTH_LONG).show() }
       GoogleCredentialOutcome.Failed(e.localizedMessage ?: "Google Sign-In failed. Please retry.")
     }
   }
