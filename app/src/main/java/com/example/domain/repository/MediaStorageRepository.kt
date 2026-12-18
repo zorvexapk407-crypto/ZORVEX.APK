@@ -70,6 +70,13 @@ interface MediaStorageRepository {
 
   suspend fun cancelUpload(uploadId: String)
 
+  suspend fun uploadPostMedia(
+    localPath: String,
+    isVideo: Boolean,
+    onProgress: (Float) -> Unit,
+  ): Result<String> =
+    Result.failure(UnsupportedOperationException("Storage configure nahi hai."))
+
   fun retryUpload(request: VideoUploadRequest): Flow<UploadProgressEvent> =
     uploadEditedVideo(request)
 }

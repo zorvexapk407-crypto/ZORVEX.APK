@@ -15,6 +15,7 @@ import com.example.domain.model.VideoExportState
 import com.example.domain.model.VideoPublishPipelineState
 import com.example.domain.repository.MediaAccessPolicy
 import com.example.domain.repository.MediaStorageRepository
+import com.example.domain.repository.MediaUploadKind
 import com.example.domain.repository.PublishVideoPostInput
 import com.example.domain.repository.SocialRepository
 import com.example.domain.repository.UploadProgressEvent
@@ -433,8 +434,46 @@ class VideoPublishViewModel(
     activeUploadId = uploadId
     _uiState.update { it.copy(pipelineState = VideoPublishPipelineState.PreparingUpload) }
 
-    val resolvedUri =
+    val localUri =
       if (outputPath.startsWith("/")) "file://$outputPath" else outputPath.ifBlank { draft.sourceUri }
+    val isLocal = { u: String -> u.startsWith("file:") || u.startsWith("content:") || u.startsWith("/") }
+    val resolvedUri: String =
+      if (isLocal(localUri)) {
+        val up =
+          if (draft.isPhotoDraft) {
+            mediaStorageRepository.uploadProfileMedia("posts", MediaUploadKind.PROFILE_COVER, localUri)
+          } else {
+            mediaStorageRepository.uploadPostMedia(localUri, true) { f ->
+              _uiState.update { it.copy(pipelineState = VideoPublishPipelineState.Uploading(f)) }
+            }
+          }
+        val url = up.getOrNull()
+        if (url == null) {
+          activeUploadId = null
+          _uiState.update {
+            it.copy(
+              pipelineState =
+                VideoPublishPipelineState.Failed(
+                  stage = PublishPipelineStage.UPLOAD,
+                  message = "Upload fail: ${up.exceptionOrNull()?.message}",
+                  retryable = true,
+                ),
+            )
+          }
+          return
+        }
+        url
+      } else {
+        localUri
+      }
+    val coverUrl: String =
+      if (draft.coverImageUri.startsWith("file:") || draft.coverImageUri.startsWith("content:")) {
+        mediaStorageRepository
+          .uploadProfileMedia("posts", MediaUploadKind.PROFILE_COVER, draft.coverImageUri)
+          .getOrDefault("")
+      } else {
+        draft.coverImageUri
+      }
     val profile = creatorProfileProvider()
     var firestoreMetadataPublished = false
     if (socialRepository != null) {
@@ -469,7 +508,7 @@ class VideoPublishViewModel(
             hashtags = draft.hashtags,
             audience = draft.audience,
             videoUri = resolvedUri,
-            coverImageUrl = draft.coverImageUri,
+            coverImageUrl = coverUrl,
             soundTitle = draft.editSpec.musicTrackTitle.ifBlank { "Original Sound" },
             durationMs = trimmedDuration,
             allowComments = draft.allowComments,
