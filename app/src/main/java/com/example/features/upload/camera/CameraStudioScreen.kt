@@ -383,6 +383,7 @@ fun CameraStudioScreen(
             factory = { ctx ->
               PreviewView(ctx).apply {
                 scaleType = PreviewView.ScaleType.FILL_CENTER
+                implementationMode = PreviewView.ImplementationMode.COMPATIBLE
                 previewViewRef = this
               }
             },

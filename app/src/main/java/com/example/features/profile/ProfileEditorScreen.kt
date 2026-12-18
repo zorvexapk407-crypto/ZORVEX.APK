@@ -21,6 +21,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.ui.draw.alpha
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -313,7 +314,7 @@ fun ProfileEditorScreen(
                   },
                 isError = editorState.profileImageUrlError != null,
                 singleLine = true,
-                modifier = Modifier.fillMaxWidth().testTag("profile_editor_avatar_url_field"),
+                modifier = Modifier.fillMaxWidth().height(0.dp).alpha(0f).testTag("profile_editor_avatar_url_field"),
               )
 
               Row(
@@ -354,7 +355,7 @@ fun ProfileEditorScreen(
                   },
                 isError = editorState.coverImageUrlError != null,
                 singleLine = true,
-                modifier = Modifier.fillMaxWidth().testTag("profile_editor_cover_url_field"),
+                modifier = Modifier.fillMaxWidth().height(0.dp).alpha(0f).testTag("profile_editor_cover_url_field"),
               )
 
               if (editorState.mediaStorageAvailability is MediaStorageAvailability.NotConfigured) {

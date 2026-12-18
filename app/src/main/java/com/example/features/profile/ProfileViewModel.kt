@@ -10,6 +10,7 @@ import com.example.domain.model.ProfileVisibility
 import com.example.domain.model.PublicUserProfile
 import com.example.domain.model.RelationshipStatusKind
 import com.example.domain.repository.MediaStorageRepository
+import com.example.domain.repository.MediaUploadKind
 import com.example.domain.repository.ProfileUpdateRequest
 import com.example.domain.repository.UserProfileRepository
 import com.example.features.auth.UsernameAvailabilityState
@@ -99,6 +100,7 @@ class ProfileViewModel(
   }
 
   fun onProfileImageUrlChanged(value: String) {
+    if (isLocalImage(value)) { uploadPicked(value, MediaUploadKind.PROFILE_AVATAR); return }
     updateEditor {
       it.copy(
         profileImageUrl = value,
@@ -110,6 +112,7 @@ class ProfileViewModel(
   }
 
   fun onCoverImageUrlChanged(value: String) {
+    if (isLocalImage(value)) { uploadPicked(value, MediaUploadKind.PROFILE_COVER); return }
     updateEditor {
       it.copy(
         coverImageUrl = value,
@@ -117,6 +120,27 @@ class ProfileViewModel(
         saveError = null,
         saveSuccessMessage = null,
       )
+    }
+  }
+
+  private fun isLocalImage(v: String) = v.startsWith("file:") || v.startsWith("content:")
+
+  private fun uploadPicked(local: String, kind: MediaUploadKind) {
+    val avatar = kind == MediaUploadKind.PROFILE_AVATAR
+    val before = _uiState.value.editor.let { if (avatar) it.profileImageUrl else it.coverImageUrl }
+    fun setPhoto(url: String, saving: Boolean, err: String?, msg: String?) =
+      updateEditor {
+        val e =
+          if (avatar) it.copy(profileImageUrl = url, profileImageUrlError = null)
+          else it.copy(coverImageUrl = url, coverImageUrlError = null)
+        e.copy(isSaving = saving, saveError = err, saveSuccessMessage = msg)
+      }
+    setPhoto(local, true, null, "Photo upload ho rahi hai...")
+    viewModelScope.launch {
+      mediaStorageRepository
+        .uploadProfileMedia("profiles", kind, local)
+        .onSuccess { setPhoto(it, false, null, "Photo ready. Save Changes dabao.") }
+        .onFailure { setPhoto(before, false, "Upload fail: ${it.message}", null) }
     }
   }
 
