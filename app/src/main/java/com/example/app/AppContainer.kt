@@ -127,7 +127,7 @@ class DefaultAppContainer(
   }
 
   override val mediaStorageRepository: MediaStorageRepository by lazy {
-    mediaStorageRepositoryOverride ?: SupabaseMediaStoragePlaceholder()
+    mediaStorageRepositoryOverride ?: com.example.data.remote.CloudinaryMediaStorageRepository(ctx)
   }
 
   override val videoDraftRepository: VideoDraftRepository by lazy {
