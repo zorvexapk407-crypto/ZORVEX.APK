@@ -459,6 +459,7 @@ fun ZorvexNavHost(
                 onClearReplyTarget = vm::clearReplyTarget,
                 onDeleteComment = vm::deleteComment,
                 onRecordShare = vm::recordShare,
+                onRecordView = vm::recordView,
                 onOpenCreatorProfile = openCreatorProfile,
                 onSelectReaction = vm::selectReaction,
                 onToggleCommentLike = vm::toggleCommentLike,

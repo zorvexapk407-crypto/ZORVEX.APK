@@ -69,6 +69,7 @@ data class VideoPostRecord(
   val commentCount: Long = 0L,
   val shareCount: Long = 0L,
   val saveCount: Long = 0L,
+  val viewCount: Long = 0L,
   val reactionCounts: Map<String, Long> = emptyMap(),
   @ServerTimestamp val createdAt: Timestamp? = null,
   @ServerTimestamp val updatedAt: Timestamp? = null,

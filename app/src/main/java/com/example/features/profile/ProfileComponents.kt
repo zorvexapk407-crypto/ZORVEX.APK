@@ -1095,7 +1095,7 @@ private fun ProfilePostGrid(
                   overflow = TextOverflow.Ellipsis,
                 )
                 Text(
-                  text = "${post.likeCount} likes • ${post.audience}",
+                  text = "${post.viewCount} views • ${post.likeCount} likes • ${post.audience}",
                   style = MaterialTheme.typography.labelSmall,
                   color = ZorvexThemeTokens.colors.textMuted,
                   maxLines = 1,

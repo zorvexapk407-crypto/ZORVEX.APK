@@ -143,6 +143,7 @@ fun HomeRouteScreen(
   onClearReplyTarget: () -> Unit = {},
   onDeleteComment: (String) -> Unit = {},
   onRecordShare: (String) -> Unit = {},
+  onRecordView: (String) -> Unit = {},
   onOpenCreatorProfile: (String) -> Unit = {},
   onSelectReaction: (String, VideoReactionKind) -> Unit = { _, _ -> },
   onToggleCommentLike: (String) -> Unit = {},
@@ -239,6 +240,13 @@ fun HomeRouteScreen(
             modifier = Modifier.fillMaxSize().testTag("home_vertical_pager"),
           ) { pageIndex ->
             val post = visiblePosts[pageIndex]
+            val isActiveNow = pageIndex == pagerState.currentPage
+            LaunchedEffect(post.id, isActiveNow) {
+              if (isActiveNow) {
+                kotlinx.coroutines.delay(3000L)
+                onRecordView(post.id)
+              }
+            }
             FeedVideoStageCard(
               post = post,
               viewerUid = viewerUid,

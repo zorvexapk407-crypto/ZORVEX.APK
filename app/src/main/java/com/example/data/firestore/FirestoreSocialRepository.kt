@@ -458,6 +458,31 @@ class FirestoreSocialRepository(
     }
   }
 
+  override suspend fun recordViewPost(postId: String, isFirestorePost: Boolean): Result<Unit> {
+    if (!isFirestorePost || requireSignedInUid() == null || postId.isBlank()) {
+      return Result.success(Unit)
+    }
+    val postRef = firestore.collection("posts").document(postId)
+    return try {
+      firestore.runTransaction { tx ->
+        val snap = tx.get(postRef)
+        if (snap.exists()) {
+          val cur = snap.getLong("viewCount") ?: 0L
+          tx.update(
+            postRef,
+            mapOf("viewCount" to (cur + 1L), "updatedAt" to FieldValue.serverTimestamp()),
+          )
+        }
+        null
+      }.await()
+      Result.success(Unit)
+    } catch (e: CancellationException) {
+      throw e
+    } catch (e: Exception) {
+      Result.failure(e)
+    }
+  }
+
   override fun observeComments(
     postId: String,
     postAudience: String,

@@ -93,6 +93,7 @@ interface SocialRepository {
   ): Result<Boolean>
 
   suspend fun recordSharePost(postId: String, isFirestorePost: Boolean): Result<Unit>
+  suspend fun recordViewPost(postId: String, isFirestorePost: Boolean): Result<Unit> = Result.success(Unit)
 
   // Comments
   fun observeComments(

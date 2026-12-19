@@ -530,6 +530,16 @@ class HomeFeedViewModel(
     }
   }
 
+  private val viewedPostIds = mutableSetOf<String>()
+
+  fun recordView(postId: String) {
+    if (!viewedPostIds.add(postId)) return
+    val target = _uiState.value.posts.firstOrNull { it.id == postId } ?: return
+    if (!target.isFirestoreBacked) return
+    val repo = socialRepository ?: return
+    viewModelScope.launch { repo.recordViewPost(postId = postId, isFirestorePost = true) }
+  }
+
   fun openComments(postId: String) {
     val post = _uiState.value.posts.firstOrNull { it.id == postId }
     commentsJob?.cancel()
