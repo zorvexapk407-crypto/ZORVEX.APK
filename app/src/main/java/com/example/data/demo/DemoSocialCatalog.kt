@@ -51,6 +51,7 @@ data class DemoFeedPost(
   val creatorLevel: Int = 1,
   val mediaType: String = "video",
   val locationName: String = "",
+  val viewCount: Long = 0L,
 ) {
   val isFirestoreBacked: Boolean
     get() = ownerUid.isNotBlank()
@@ -122,6 +123,7 @@ fun VideoPostRecord.toDemoFeedPost(
     creatorLevel = creatorLevel,
     mediaType = mediaType.ifBlank { "video" },
     locationName = locationName,
+    viewCount = viewCount,
   )
 }
 
