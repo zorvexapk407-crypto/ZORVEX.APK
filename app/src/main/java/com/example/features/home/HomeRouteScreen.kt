@@ -405,71 +405,81 @@ private fun HomeTopHeader(
   onTrendingClick: () -> Unit,
   modifier: Modifier = Modifier,
 ) {
-  val colors = ZorvexThemeTokens.colors
-  Column(
-    modifier = modifier,
-    verticalArrangement = Arrangement.spacedBy(8.dp),
-    horizontalAlignment = Alignment.CenterHorizontally,
+  val shadow =
+    androidx.compose.ui.graphics.Shadow(
+      color = androidx.compose.ui.graphics.Color.Black.copy(alpha = 0.7f),
+      offset = androidx.compose.ui.geometry.Offset(0f, 2f),
+      blurRadius = 8f,
+    )
+  Box(
+    modifier =
+      modifier
+        .fillMaxWidth()
+        .background(
+          androidx.compose.ui.graphics.Brush.verticalGradient(
+            listOf(
+              androidx.compose.ui.graphics.Color.Black.copy(alpha = 0.55f),
+              androidx.compose.ui.graphics.Color.Transparent,
+            ),
+          ),
+        )
+        .padding(vertical = 6.dp),
   ) {
     Row(
-      modifier = Modifier.fillMaxWidth(),
-      horizontalArrangement = Arrangement.SpaceBetween,
+      modifier = Modifier.align(Alignment.Center).selectableGroup().testTag("home_feed_radio_group"),
+      horizontalArrangement = Arrangement.spacedBy(22.dp),
       verticalAlignment = Alignment.CenterVertically,
     ) {
-      SystemBatteryPill()
-
-      Row(
-        modifier =
-          Modifier.minimumInteractiveComponentSize()
-            .clip(RoundedCornerShape(20.dp))
-            .background(colors.crimsonSoft.copy(alpha = if (colors.isDark) 0.45f else 0.22f))
-            .border(1.dp, colors.crimsonGlow.copy(alpha = 0.65f), RoundedCornerShape(20.dp))
-            .clickable(onClick = onTrendingClick)
-            .padding(horizontal = 12.dp, vertical = 8.dp)
-            .testTag("home_trending_button"),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(4.dp),
-      ) {
-        Icon(
-          imageVector = Icons.Filled.LocalFireDepartment,
-          contentDescription = null,
-          tint = colors.crimsonGlow,
-          modifier = Modifier.size(15.dp),
+      listOf(
+          Triple(FeedStreamTab.FOLLOWING, R.string.home_tab_following, "home_tab_following"),
+          Triple(FeedStreamTab.FOR_YOU, R.string.home_tab_for_you, "home_tab_for_you"),
         )
-        Text(
-          text = stringResource(id = R.string.home_trending_action),
-          style = MaterialTheme.typography.labelMedium,
-          color = MaterialTheme.colorScheme.onSurface,
-          maxLines = 1,
-          softWrap = false,
-        )
-      }
+        .forEach { (tab, label, tag) ->
+          val selected = activeTab == tab
+          Column(
+            horizontalAlignment = Alignment.CenterHorizontally,
+            modifier =
+              Modifier.minimumInteractiveComponentSize()
+                .clickable { onSelectTab(tab) }
+                .testTag(tag),
+          ) {
+            Text(
+              text = stringResource(id = label),
+              style =
+                MaterialTheme.typography.titleMedium.copy(
+                  shadow = shadow,
+                  fontWeight =
+                    if (selected) androidx.compose.ui.text.font.FontWeight.Bold
+                    else androidx.compose.ui.text.font.FontWeight.Medium,
+                ),
+              color =
+                androidx.compose.ui.graphics.Color.White.copy(alpha = if (selected) 1f else 0.62f),
+              maxLines = 1,
+              softWrap = false,
+            )
+            Box(
+              modifier =
+                Modifier.padding(top = 3.dp)
+                  .size(width = 22.dp, height = 2.dp)
+                  .background(
+                    if (selected) androidx.compose.ui.graphics.Color.White
+                    else androidx.compose.ui.graphics.Color.Transparent,
+                  ),
+            )
+          }
+        }
     }
-
-    Row(
+    Icon(
+      imageVector = Icons.Filled.LocalFireDepartment,
+      contentDescription = stringResource(id = R.string.home_trending_action),
+      tint = androidx.compose.ui.graphics.Color.White,
       modifier =
-        Modifier.selectableGroup()
-          .clip(RoundedCornerShape(100.dp))
-          .background(colors.glassFill.copy(alpha = if (colors.isDark) 0.82f else 0.94f))
-          .border(1.dp, colors.hairlineBorder, RoundedCornerShape(100.dp))
-          .padding(4.dp)
-          .testTag("home_feed_radio_group"),
-      horizontalArrangement = Arrangement.spacedBy(6.dp),
-      verticalAlignment = Alignment.CenterVertically,
-    ) {
-      StreamRadioOption(
-        label = stringResource(id = R.string.home_tab_for_you),
-        selected = activeTab == FeedStreamTab.FOR_YOU,
-        onClick = { onSelectTab(FeedStreamTab.FOR_YOU) },
-        testTag = "home_tab_for_you",
-      )
-      StreamRadioOption(
-        label = stringResource(id = R.string.home_tab_following),
-        selected = activeTab == FeedStreamTab.FOLLOWING,
-        onClick = { onSelectTab(FeedStreamTab.FOLLOWING) },
-        testTag = "home_tab_following",
-      )
-    }
+        Modifier.align(Alignment.CenterEnd)
+          .padding(end = 14.dp)
+          .minimumInteractiveComponentSize()
+          .clickable(onClick = onTrendingClick)
+          .testTag("home_trending_button"),
+    )
   }
 }
 
