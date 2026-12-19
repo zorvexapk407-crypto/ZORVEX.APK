@@ -606,7 +606,9 @@ service cloud.firestore {
                             (incoming().diff(existing()).affectedKeys().hasOnly(['shareCount', 'updatedAt']) &&
                              incoming().shareCount == existing().shareCount + 1) ||
                             (incoming().diff(existing()).affectedKeys().hasOnly(['saveCount', 'updatedAt']) &&
-                             (incoming().saveCount == existing().saveCount + 1 || incoming().saveCount == existing().saveCount - 1))
+                             (incoming().saveCount == existing().saveCount + 1 || incoming().saveCount == existing().saveCount - 1)) ||
+                            (incoming().diff(existing()).affectedKeys().hasOnly(['viewCount', 'updatedAt']) &&
+                             incoming().viewCount == existing().get('viewCount', 0) + 1)
                           ))
                        );
 

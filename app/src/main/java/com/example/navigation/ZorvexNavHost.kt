@@ -860,6 +860,7 @@ fun ZorvexNavHost(
                 likedPosts = homeUiState.likedPosts,
                 liveFollowersCount = maxOf(session.profile.followersCount, ownFollowers.size.toLong()),
                 liveFollowingCount = maxOf(session.profile.followingCount, ownFollowing.size.toLong()),
+                liveLikesCount = maxOf(session.profile.likesCount, ownPosts.sumOf { it.likeCount }),
                 onFollowersClick = { openFollowList(session.profile, FollowListMode.FOLLOWERS) },
                 onFollowingClick = { openFollowList(session.profile, FollowListMode.FOLLOWING) },
                 onOpenPost = { onSelectMainTab(ZorvexDestination.Home) },
